@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reutilización de Software | NRC-2361</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/night.css">
+    <style>
+        .reveal {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reveal h1 {
+            font-size: 2em;
+            text-transform: none;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal h2 {
+            font-size: 1.5em;
+            text-transform: none;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal h3 {
+            font-size: 1.2em;
+            text-transform: none;
+            margin-bottom: 0.3em;
+        }
+
+        .reveal section {
+            text-align: left;
+            height: 100%;
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal p {
+            font-size: 0.8em;
+            line-height: 1.4;
+            margin: 0.5em 0;
+        }
+
+        .reveal .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2em 0;
+            border-radius: 20px;
+        }
+
+        .reveal .title-slide h1 {
+            font-size: 2.2em;
+            margin-bottom: 0.3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .reveal .title-slide h2 {
+            font-size: 1.3em;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal .title-slide .info {
+            font-size: 0.65em;
+            line-height: 1.5;
+            margin-top: 1em;
+        }
+
+        .reveal .title-slide .info p {
+            font-size: 1em;
+            margin: 0.3em 0;
+        }
+
+        .reveal .icon {
+            font-size: 2em;
+            margin-bottom: 0.3em;
+        }
+
+        .reveal .card {
+            background: rgba(255,255,255,0.1);
+            padding: 1em;
+            border-radius: 12px;
+            margin: 0.5em 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .reveal .card h3 {
+            color: #88d3ff;
+            margin-bottom: 0.5em;
+            font-size: 1.1em;
+        }
+
+        .reveal .card p {
+            font-size: 0.75em;
+            margin: 0.3em 0;
+        }
+
+        .reveal pre {
+            width: 100%;
+            margin: 0.5em 0;
+            font-size: 0.45em;
+        }
+
+        .reveal code {
+            padding: 0.8em;
+            border-radius: 8px;
+            max-height: 400px;
+            line-height: 1.3;
+        }
+
+        .reveal ul {
+            font-size: 0.7em;
+            line-height: 1.4;
+            margin: 0.5em 0;
+        }
+
+        .reveal li {
+            margin: 0.4em 0;
+        }
+
+        .reveal .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1em;
+        }
+
+        .reveal .grid-2 .card {
+            padding: 0.8em;
+        }
+
+        .reveal .grid-2 ul {
+            font-size: 0.65em;
+        }
+
+        .reveal .highlight {
+            color: #88d3ff;
+            font-weight: bold;
+        }
+
+        .reveal .conclusion-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5em;
+            border-radius: 15px;
+            font-size: 0.7em;
+            line-height: 1.5;
+        }
+
+        .reveal .conclusion-box p {
+            font-size: 1em;
+            margin: 0.5em 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Portada -->
+            <section class="title-slide">
+                <div class="icon">💻</div>
+                <h1>Reutilización de Software</h1>
+                <h2>Técnicas y Mejores Prácticas</h2>
+                <div class="info">
+                    <p><strong>Integrantes:</strong> ANDRES MAURICIO FORERO MURILLO, NATALY JOHANA ARCE HERNANDEZ, PEDRO JOSE ALBA URIBE</p>
+                    <p><strong>Curso:</strong> Ingeniería de Software Avanzada - NRC-2361 | <strong>Semana:</strong> 7</p>
+                    <p><strong>Profesor:</strong> JAHIR AUGUSTO SAAVEDRA GARCIA</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Proyecto - Contexto -->
+            <section>
+                <h2>📋 Sistema de Gestión de Biblioteca Digital</h2>
+                <div class="card">
+                    <h3>Contexto del Proyecto</h3>
+                    <p>
+                        El proyecto consiste en desarrollar un sistema de gestión para una biblioteca digital
+                        que permita a los usuarios buscar, reservar y gestionar préstamos de libros electrónicos.
+                    </p>
+                    <br>
+                    <p>
+                        El sistema debe integrarse con múltiples fuentes de contenido y proporcionar una
+                        experiencia de usuario fluida en dispositivos web y móviles.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Slide 3: Proyecto - Aplicación -->
+            <section>
+                <h2>📋 Aplicación de Reutilización</h2>
+                <div class="card">
+                    <p>
+                        En lugar de desarrollar todos los componentes desde cero, se implementó una estrategia
+                        de reutilización utilizando frameworks establecidos:
+                    </p>
+                    <ul>
+                        <li><span class="highlight">React</span> para el frontend</li>
+                        <li><span class="highlight">Express.js</span> para el backend</li>
+                        <li><span class="highlight">Passport.js</span> para autenticación</li>
+                        <li><span class="highlight">Elasticsearch</span> para búsqueda</li>
+                    </ul>
+                    <br>
+                    <p><strong>Resultado:</strong> Reducción del <span class="highlight">60%</span> en el tiempo de desarrollo</p>
+                </div>
+            </section>
+
+            <!-- Slide 4: Técnica 1 - Componentes -->
+            <section>
+                <h2>🔧 Técnica 1: Componentes Reutilizables</h2>
+                <p>Creación de componentes de UI modulares y configurables</p>
+                <pre><code class="javascript">// Componente Button reutilizable
+function Button({ text, onClick, type }) {
+  return (
+    &lt;button
+      className={`btn-${type}`}
+      onClick={onClick}
+    &gt;
+      {text}
+    &lt;/button&gt;
+  );
+}
+
+// Uso
+&lt;Button text="Guardar" onClick={handleSave} type="primary" /&gt;
+&lt;Button text="Cancelar" onClick={handleCancel} type="secondary" /&gt;</code></pre>
+            </section>
+
+            <!-- Slide 5: Técnica 2 - Patrones -->
+            <section>
+                <h2>🔧 Técnica 2: Patrones de Diseño</h2>
+                <p>Implementación del patrón Factory para diferentes tipos de libros</p>
+                <pre><code class="javascript">class BookFactory {
+  createBook(type, data) {
+    switch(type) {
+      case 'ebook':
+        return new EBook(data);
+      case 'audio':
+        return new AudioBook(data);
+      case 'physical':
+        return new PhysicalBook(data);
+      default:
+        return new Book(data);
+    }
+  }
+}
+
+// Uso
+const factory = new BookFactory();
+const ebook = factory.createBook('ebook', bookData);</code></pre>
+            </section>
+
+            <!-- Slide 6: Técnica 3 - Bibliotecas -->
+            <section>
+                <h2>🔧 Técnica 3: Bibliotecas y Frameworks</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li><strong>React:</strong> Framework de UI</li>
+                            <li><strong>Axios:</strong> Peticiones HTTP</li>
+                            <li><strong>Moment.js:</strong> Manejo de fechas</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li><strong>Express.js:</strong> Servidor web</li>
+                            <li><strong>Passport.js:</strong> Autenticación</li>
+                            <li><strong>Elasticsearch:</strong> Motor de búsqueda</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Técnica 4 - Microservicios -->
+            <section>
+                <h2>🔧 Técnica 4: Arquitectura de Microservicios</h2>
+                <p>Servicios independientes y reutilizables</p>
+                <pre><code class="javascript">// Servicio de autenticación
+const authService = {
+  login: async (credentials) => {
+    return await api.post('/auth/login', credentials);
+  },
+  register: async (userData) => {
+    return await api.post('/auth/register', userData);
+  },
+  validateToken: async (token) => {
+    return await api.post('/auth/validate', { token });
+  },
+  logout: async () => {
+    return await api.post('/auth/logout');
+  }
+};</code></pre>
+            </section>
+
+            <!-- Slide 8: Lecciones - Éxitos -->
+            <section>
+                <h2>💡 Éxitos Alcanzados</h2>
+                <ul>
+                    <li>✅ Reducción del <span class="highlight">60%</span> en tiempo de desarrollo</li>
+                    <li>✅ Mejora en la calidad del código usando componentes probados</li>
+                    <li>✅ Mayor facilidad para incorporar nuevos desarrolladores</li>
+                    <li>✅ Mantenimiento simplificado con componentes centralizados</li>
+                    <li>✅ Estandarización que facilitó revisiones de código</li>
+                </ul>
+            </section>
+
+            <!-- Slide 9: Lecciones - Desafíos -->
+            <section>
+                <h2>💡 Desafíos Enfrentados</h2>
+                <ul>
+                    <li>⚠️ Curva de aprendizaje inicial de frameworks complejos</li>
+                    <li>⚠️ Conflictos de versiones entre bibliotecas y dependencias</li>
+                    <li>⚠️ Sobredependencia de librerías que pueden quedar obsoletas</li>
+                    <li>⚠️ Adaptación de componentes genéricos a requisitos específicos</li>
+                    <li>⚠️ Tiempo invertido en selección y evaluación de bibliotecas</li>
+                </ul>
+            </section>
+
+            <!-- Slide 10: Lecciones - Mejoras -->
+            <section>
+                <h2>💡 Mejoras para Futuros Proyectos</h2>
+                <ul>
+                    <li>🎯 Repositorio centralizado de componentes del equipo</li>
+                    <li>🎯 Documentación detallada de componentes internos</li>
+                    <li>🎯 Pruebas automatizadas para componentes reutilizables</li>
+                    <li>🎯 Criterios claros para construir vs. reutilizar</li>
+                    <li>🎯 Registro de dependencias y actualizaciones regulares</li>
+                    <li>🎯 Cultura de reutilización con talleres y revisiones</li>
+                </ul>
+            </section>
+
+            <!-- Slide 11: Conclusiones -->
+            <section>
+                <h2>🎓 Conclusiones</h2>
+                <div class="conclusion-box">
+                    <p>
+                        La reutilización de software ha transformado fundamentalmente nuestra práctica de desarrollo,
+                        permitiéndonos entregar productos de mayor calidad en menos tiempo.
+                    </p>
+                    <br>
+                    <p>
+                        La implementación sistemática de técnicas de reutilización no solo ha acelerado nuestros
+                        ciclos de desarrollo, sino que también ha fomentado una cultura de colaboración y
+                        estandarización en el equipo.
+                    </p>
+                    <br>
+                    <p>
+                        La reutilización seguirá siendo un pilar fundamental de nuestras prácticas de ingeniería,
+                        permitiéndonos enfocarnos en resolver problemas únicos de negocio sobre bases sólidas.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            controls: true,
+            progress: true,
+            center: false,
+            slideNumber: true,
+            width: 1200,
+            height: 700,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0,
+            plugins: [ RevealHighlight ]
+        });
+    </script>
+</body>
+</html>
